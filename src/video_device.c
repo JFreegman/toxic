@@ -80,8 +80,6 @@ static int c_size[2];                               /* Size of above containers 
 static VideoDevice *video_devices_running[2][MAX_DEVICES] = {{NULL}}; /* Running devices */
 static uint32_t primary_video_device[2];                              /* Primary device */
 
-static ToxAV *av = NULL;
-
 /* q_mutex */
 #define lock pthread_mutex_lock(&video_mutex)
 #define unlock pthread_mutex_unlock(&video_mutex)
@@ -232,10 +230,6 @@ VideoDeviceError init_video_devices(Toxic *toxic)
             || pthread_detach(thread_id) != 0) {
         return vde_InternalError;
     }
-
-#ifdef VIDEO
-    av = toxic->av;
-#endif /* VIDEO */
 
     return (VideoDeviceError) vde_None;
 }
